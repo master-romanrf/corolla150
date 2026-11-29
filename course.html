@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<title>Курс: Диагностика Corolla 150 своими руками</title>
+<meta name="description" content="5 модулей, 3 PDF-гайда, чек-листы, ИИ-диагност. Научись диагностировать Corolla 150 сам и не переплачивать сервису.">
+<link rel="canonical" href="https://master-romanrf.github.io/corolla150/course.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f12;--bg2:#111419;--s1:#14171c;--s2:#1c2027;--s3:#262b34;--s4:#323945;
+  --line:#333a45;--line2:#2a3038;
+  --yellow:#ffd400;--amber:#ff9500;--blue:#1668d6;--blue2:#3d9bff;
+  --green:#21a95c;--teal:#12b39a;--red:#e23b3b;
+  --steel:#8d99a8;--steel2:#6b7684;--chalk:#eef2f7;--chalk2:#c3ccd8;
+  --rl:18px;--rm:14px;--rs:10px;
+  --sh1:0 10px 26px rgba(0,0,0,.45);--sh2:0 18px 44px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--chalk);font-family:'PT Sans',system-ui,sans-serif;font-size:16px;line-height:1.58;overflow-x:hidden;padding-bottom:40px}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(900px 520px at 12% -8%,rgba(255,149,0,.16),transparent 62%),
+  radial-gradient(760px 520px at 96% 8%,rgba(22,104,214,.20),transparent 60%),
+  radial-gradient(900px 700px at 50% 108%,rgba(18,179,154,.12),transparent 62%),
+  linear-gradient(180deg,#0d0f12,#101318 45%,#0b0e12)}
+h1,h2,h3,h4,.btn,.cmod-num,.price b{font-family:'Oswald',Impact,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 15px}
+a{color:var(--blue2)}
+header{position:sticky;top:0;z-index:60;background:rgba(13,15,18,.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--s3);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;
+  background:linear-gradient(90deg,var(--yellow),var(--amber) 32%,var(--blue) 68%,var(--teal))}
+.top{display:flex;align-items:center;gap:12px;min-height:66px}
+.back-link{color:var(--yellow);text-decoration:none;font-family:'Oswald';font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:8px 0;white-space:nowrap}
+.brand-mini{font-family:'Oswald';font-size:14px;letter-spacing:4px;text-transform:uppercase;color:var(--steel);margin-left:auto}
+.brand-mini span{color:var(--yellow)}
+
+/* HERO */
+.course-hero{position:relative;margin:18px 0 22px;padding:30px 22px;border-radius:var(--rl);
+  background:
+    radial-gradient(600px 300px at 90% -20%,rgba(255,212,0,.22),transparent 60%),
+    radial-gradient(500px 300px at 0% 110%,rgba(22,104,214,.18),transparent 60%),
+    linear-gradient(160deg,#171b22,#0d1014 75%);
+  border:1px solid transparent;background-clip:padding-box;box-shadow:var(--sh2);overflow:hidden}
+.course-hero::before{content:"";position:absolute;inset:0;border-radius:var(--rl);padding:1px;
+  background:linear-gradient(135deg,var(--yellow),transparent 40%,transparent 60%,var(--amber));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
+.course-hero::after{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:conic-gradient(from 90deg,transparent 0deg,transparent 300deg,rgba(255,212,0,.13) 340deg,transparent 360deg);
+  animation:spin 16s linear infinite;pointer-events:none;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.course-hero>*{position:relative;z-index:1}
+.course-ribbon{display:inline-block;font-family:'Oswald';font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;padding:5px 12px;border-radius:99px;color:#17130a;
+  background:linear-gradient(135deg,var(--yellow),var(--amber));box-shadow:0 0 18px rgba(255,212,0,.4)}
+.course-title{margin:14px 0 8px;font-size:clamp(24px,6.2vw,34px);line-height:1.12;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.course-title span{background:linear-gradient(90deg,var(--yellow),var(--amber),#fff,var(--yellow));
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.course-sub{margin:0 0 18px;font-size:14px;color:var(--chalk2);max-width:46ch}
+.course-cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.course-price b{font-family:'Oswald';font-size:32px;color:var(--yellow);letter-spacing:1px;display:block;line-height:1}
+.course-price small{font-size:11.6px;color:var(--steel);letter-spacing:1px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:600;
+  letter-spacing:1.3px;text-transform:uppercase;font-size:14px;padding:14px 18px;border-radius:var(--rs);
+  text-align:center;text-decoration:none;transition:transform .12s,filter .18s}
+.btn:active{transform:scale(.985)}
+.btn.y{background:linear-gradient(135deg,var(--yellow),var(--amber));color:#17130a;box-shadow:inset 0 0 0 2px rgba(23,19,10,.85)}
+.btn.y:hover{filter:brightness(1.07)}
+.btn.g{background:transparent;color:var(--chalk2);box-shadow:inset 0 0 0 2px var(--s4);font-size:12.6px;padding:11px 14px}
+.btn.g:hover{color:var(--yellow);box-shadow:inset 0 0 0 2px var(--yellow)}
+.course-cta-row .btn{flex:1;min-width:180px}
+
+/* ПРОГРЕСС */
+.course-progress{display:flex;gap:16px;align-items:center;padding:16px;margin:0 0 18px;
+  border-radius:var(--rl);border:1px solid rgba(255,212,0,.4);
+  background:linear-gradient(150deg,var(--s2),var(--bg2));box-shadow:var(--sh1)}
+.ring{position:relative;flex:0 0 90px;width:90px;height:90px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .ring-bg{stroke:var(--s3)}
+.ring .ring-fg{stroke:url(#gAmber);stroke-dasharray:276;stroke-dashoffset:276;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(255,149,0,.6))}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:'Oswald';font-size:22px;color:var(--yellow)}
+.course-progress-txt h3{margin:0 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:1px}
+.course-progress-txt p{margin:0;font-size:12.6px;color:var(--steel)}
+
+/* ЗАКРЫТО */
+.course-locked{padding:24px 20px;margin:0 0 18px;text-align:center;border-radius:var(--rl);
+  border:1px dashed var(--s4);background:linear-gradient(150deg,var(--s1),var(--bg2))}
+.course-locked .locked-icon{font-size:36px;filter:drop-shadow(0 0 14px rgba(255,212,0,.5))}
+.course-locked h3{margin:8px 0 6px;font-size:16px;text-transform:uppercase;letter-spacing:1px}
+.course-locked p{margin:0 auto 14px;font-size:13.6px;color:var(--chalk2);max-width:44ch}
+.course-locked .btn{min-width:220px}
+
+/* СЕКЦИЯ */
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px}
+.sec h2{margin:0;font-size:12.5px;font-weight:600;letter-spacing:3.4px;text-transform:uppercase;color:var(--steel);white-space:nowrap}
+.sec .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--s4),transparent)}
+.sec .num{font-family:'Oswald';font-size:11px;color:#141619;background:var(--yellow);padding:2px 7px;border-radius:4px}
+
+/* МОДУЛИ */
+.course-modules{display:grid;gap:14px;margin-bottom:22px}
+.cmod{position:relative;border-radius:var(--rl);overflow:hidden;padding:18px 16px;
+  background:linear-gradient(160deg,var(--s2),var(--bg2) 75%);border:1px solid var(--line);box-shadow:var(--sh1);
+  transition:transform .18s ease,box-shadow .3s ease,border-color .3s;
+  opacity:0;transform:translateY(16px)}
+.cmod.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.cmod:hover{transform:translateY(-3px);border-color:rgba(255,212,0,.55);box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 30px rgba(255,212,0,.12)}
+.cmod::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--yellow),var(--amber))}
+.cmod-head{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.cmod-num{flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  font-family:'Oswald';font-size:16px;font-weight:700;color:#17130a;
+  background:linear-gradient(135deg,var(--yellow),var(--amber));box-shadow:0 0 14px rgba(255,212,0,.35)}
+.cmod-h-txt h3{margin:0;font-size:15.5px;text-transform:uppercase;letter-spacing:.8px;line-height:1.24}
+.cmod-h-txt span{display:block;font-size:11.6px;color:var(--steel);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.cmod p{margin:0 0 10px;font-size:13.8px;color:var(--chalk2)}
+.cmod-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cmod-tag{font-family:'Oswald';font-size:10px;letter-spacing:1.2px;text-transform:uppercase;
+  padding:4px 9px;border-radius:5px;background:var(--s3);color:var(--chalk2)}
+.cmod-tag.gold{background:linear-gradient(135deg,rgba(255,212,0,.2),rgba(255,149,0,.1));color:var(--yellow);border:1px solid rgba(255,212,0,.35)}
+.cmod.locked .cmod-h-txt h3::after{content:" 🔒";font-size:13px;opacity:.7}
+.cmod.locked .cmod-body{filter:blur(3px);pointer-events:none;user-select:none;opacity:.5}
+.cmod-body{transition:filter .3s,opacity .3s;display:none}
+.cmod.open .cmod-body{display:block;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2)}
+.cmod .btn{width:100%;margin-top:4px}
+
+/* CTA НИЗ */
+.course-cta{padding:24px;text-align:center;border-radius:var(--rl);margin:22px 0 30px;
+  background:radial-gradient(400px 200px at 50% 0%,rgba(255,212,0,.15),transparent 65%),linear-gradient(160deg,var(--s2),var(--bg2));
+  border:1px solid var(--line)}
+.course-cta h3{margin:0 0 6px;font-size:18px;text-transform:uppercase;letter-spacing:1.2px}
+.course-cta p{margin:0 0 14px;font-size:13.4px;color:var(--chalk2)}
+.course-cta .btn{min-width:220px}
+
+/* МОДАЛКА */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(4,6,9,.8);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{width:100%;max-width:760px;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,var(--s1),var(--bg));
+  border-top:3px solid var(--yellow);border-radius:22px 22px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 60px rgba(0,0,0,.7)}
+.sheet-h{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
+.sheet-h h3{margin:0;font-size:20px;text-transform:uppercase}
+.sheet-h p{margin:3px 0 0;font-size:13px;color:var(--steel)}
+.x{margin-left:auto;flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:var(--s2);border:1px solid var(--s4);color:var(--steel);font-size:16px;cursor:pointer}
+.code-in{width:100%;background:var(--bg);border:2px solid var(--s4);border-radius:var(--rs);color:var(--chalk);
+  font-family:'Oswald';font-size:17px;letter-spacing:2.5px;text-align:center;padding:14px;text-transform:uppercase;
+  outline:none;margin-top:11px}
+.code-in:focus{border-color:var(--yellow)}
+.err{display:none;font-size:13px;text-align:center;margin-top:9px;color:#ff8a80}
+.note{border:1px dashed #c98a1e;background:linear-gradient(135deg,rgba(255,149,0,.1),rgba(201,138,30,.05));
+  border-radius:var(--rm);padding:12px 14px;font-size:13.8px;color:#f0dfae;margin-bottom:6px}
+.note b{color:var(--yellow)}
+footer{color:var(--steel2);font-size:11.6px;text-align:center;padding:26px 15px 10px;line-height:1.7}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cmod{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd400"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+</defs></svg>
+
+<header>
+  <div class="wrap top">
+    <a class="back-link" href="index.html">← На главную</a>
+    <div class="brand-mini">ГАРАЖ · <span>КУРС</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="course-hero">
+    <div class="course-ribbon">PREMIUM · 5 модулей</div>
+    <h1 class="course-title">Диагностика <span>Corolla 150</span><br>своими руками</h1>
+    <p class="course-sub">5 модулей · 3 PDF-гайда · чек-листы · ИИ-диагност · доступ навсегда</p>
+    <div class="course-cta-row">
+      <div class="course-price"><b>2 900 ₽</b><small>один раз · навсегда</small></div>
+      <button class="btn y" id="buyCourse">Открыть курс</button>
+    </div>
+  </div>
+
+  <div class="course-progress" id="courseProgress" hidden>
+    <div class="ring">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="ring-bg"/>
+        <circle cx="50" cy="50" r="44" class="ring-fg" id="ringFg"/></svg>
+      <b id="ringPct">0%</b>
+    </div>
+    <div class="course-progress-txt">
+      <h3>Твой прогресс</h3>
+      <p id="progressDesc">0 из 5 модулей пройдено</p>
+    </div>
+  </div>
+
+  <div class="course-locked" id="courseLocked">
+    <div class="locked-icon">🔒</div>
+    <h3>Курс откроется после оплаты</h3>
+    <p>Оплати через Prodamus — получи код на свой email и введи его здесь. Все уроки откроются навсегда.</p>
+    <button class="btn g" id="haveCourseCode" style="margin-top:6px">У меня уже есть код курса</button>
+  </div>
+
+  <div class="sec"><span class="num">01</span><h2>Программа курса</h2><span class="rule"></span></div>
+  <div class="course-modules" id="courseModules"></div>
+
+  <div class="course-cta" id="courseCtaBottom">
+    <h3>Готов начать?</h3>
+    <p>Один раз купил — пользуешься навсегда. Все обновления бесплатно.</p>
+    <button class="btn y" id="buyCourse2">Купить за 2 900 ₽</button>
+  </div>
+
+  <footer>
+    <b style="font-family:'Oswald';letter-spacing:2.6px;color:var(--steel)">ГАРАЖ · COROLLA 150 · КУРС</b><br>
+    Материалы справочные, собраны по регламентам Toyota и опыту владельцев.<br>
+    Интервалы и вязкости сверяйте с руководством на свой мотор и год выпуска.<br>
+    <a href="index.html">← Вернуться на главную</a>
+  </footer>
+</main>
+
+<div class="modal" id="mCourseCode"><div class="sheet">
+  <div class="sheet-h">
+    <div><h3>Код курса</h3><p>Введи код, полученный на email после оплаты.</p></div>
+    <button class="x" data-close="mCourseCode">✕</button>
+  </div>
+  <input class="code-in" id="courseCodeInput" placeholder="CRS150-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+  <button class="btn y" id="courseCodeGo" style="margin-top:10px;width:100%">Открыть курс</button>
+  <div class="err" id="courseCodeMsg"></div>
+  <div class="note" style="margin-top:14px"><b>Курс — отдельный продукт.</b> Pro-код (550 ₽) не открывает курс, а код курса не открывает Pro-советы.</div>
+  <button class="btn g" data-close="mCourseCode" style="margin-top:9px;width:100%">Закрыть</button>
+</div></div>
+
+<script>
+(function(){
+"use strict";
+var D=document;
+function $(s){return D.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(D.querySelectorAll(s))}
+function pad(n,l){var s=String(n);while(s.length<l)s="0"+s;return s}
+function b36(v){return pad(v.toString(36).toUpperCase(),4)}
+function csum(hi,lo){return (hi*31+lo*17)%9973}
+
+var LS={
+  get:function(k,d){try{var v=localStorage.getItem("c150_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem("c150_"+k,JSON.stringify(v))}catch(e){}},
+  del:function(k){try{localStorage.removeItem("c150_"+k)}catch(e){}}
+};
+
+/* ==== Хеш email → 10 цифр ==== */
+function emailHash(email){
+  var s = String(email||"").toLowerCase().trim().replace(/\s+/g,"");
+  if(!s || s.indexOf("@")<1) return null;
+  var h1=5381, h2=52711;
+  for(var i=0;i<s.length;i++){
+    var c=s.charCodeAt(i);
+    h1=((h1<<5)+h1+c)>>>0;
+    h2=((h2<<5)+h2+c)^h1; h2=h2>>>0;
+  }
+  return pad((h1^h2)>>>0 % 10000000000,10);
+}
+
+/* ==== Шифр кодов курса ==== */
+var MOD=1048576, CRS_MULT=741217, CRS_ADD=314159;
+function modInv(a,m){var m0=m,y=0,x=1,t,q;a=((a%m)+m)%m;if(m===1)return 0;
+  while(a>1){q=Math.floor(a/m);t=m;m=a%m;a=t;t=y;y=x-q*y;x=t}
+  return ((x%m0)+m0)%m0}
+var CRS_INV=modInv(CRS_MULT,MOD);
+function crsEnc(v){return (v*CRS_MULT+CRS_ADD)%MOD}
+function crsDec(e){return ((((e-CRS_ADD)%MOD)+MOD)%MOD*CRS_INV)%MOD}
+
+function readCourseCode(str){
+  var s=String(str||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(s.length!==18||s.slice(0,6)!=="CRS150")return null;
+  var a=parseInt(s.slice(6,10),36),b=parseInt(s.slice(10,14),36),c=parseInt(s.slice(14,18),36);
+  if(isNaN(a)||isNaN(b)||isNaN(c)||a>=MOD||b>=MOD||c>=MOD)return null;
+  var hi=crsDec(a),lo=crsDec(b),ch=crsDec(c);
+  if(hi>99999||lo>99999||ch>9972||ch!==csum(hi,lo))return null;
+  return pad(hi,5)+pad(lo,5); 
+}
+
+function courseLic(){var l=LS.get("course",null);return (l&&l.code)?l:null}
+function isCourse(){return !!courseLic()}
+
+/* ==== ТЕКСТЫ УРОКОВ ==== */
+var MODULES=[
+  {n:1,title:"OBD-II и сканер за 800 ₽",sub:"Читаем коды, не платим за диагностику",
+   desc:"Какой сканер купить, как подключить к Corolla 150, как читать и расшифровывать коды ошибок без сервиса.",
+   lesson:"<p><b>1. Какой сканер купить:</b> Самый доступный и рабочий вариант — адаптер ELM327 (версия 1.5 на чипе PIC18F25K80, не берите дешевые 2.1). Цена от 800 до 1500 ₽.</p><p><b>2. Какое приложение:</b> Для Android — Car Scanner ELM OBD2 или Torque Pro. Для iOS — Car Scanner.</p><p><b>3. Как подключить:</b> Вставляете в разъем OBD-II под рулем слева. Включаете зажигание. Подключаетесь по Bluetooth в приложении.</p><p><b>4. Расшифровка:</b> Ошибки делятся на P (двигатель/АКПП), C (подвеска), B (кузов), U (сеть). Например, P0171 — бедная смесь (смотрите подсос воздуха). P0300 — пропуски зажигания (свечи/катушки).</p><p><i>Чек-лист и список кодов в PDF прикреплен в конце модуля.</i></p>",
+   tags:["PDF: какой сканер купить","Чек-лист чтения кодов"],gold:"PDF внутри"},
+   
+  {n:2,title:"Топ-10 болячек Corolla 150",sub:"Симптом → узел → проверка",
+   desc:"Карта самых частых проблем: стук, скрип, течи, шумы. Что смотреть в первую очередь и как не купить лишнего.",
+   lesson:"<p><b>1. Стук при трогании:</b> Задний сайлентблок переднего рычага.</p><p><b>2. Стук на мелких кочках:</b> Втулки и стойки стабилизатора.</p><p><b>3. Скрип при повороте руля:</b> Опорные подшипники или рулевые тяги.</p><p><b>4. Течь масла в свечных колодцах:</b> Прокладка клапанной крышки.</p><p><b>5. Шелест на холодную:</b> Растяжение цепи ГРМ (на 1ZR-FE).</p><p>Остальные 5 проблем (помпа, течь сальников, гул подшипника, АКПП, дренаж люка) расписаны с фото и симптомами внутри PDF-файла.</p>",
+   tags:["Карта симптомов","Чек-лист осмотра"],gold:"Интерактив"},
+   
+  {n:3,title:"Двигатель: масло, цепь, помпа",sub:"1ZR-FE, 4ZZ-FE, 2ZR-FE",
+   desc:"Подбор масла по мотору, признаки растяжения цепи, как поймать течь помпы до перегрева.",
+   lesson:"<p><b>1. Масло:</b> Для 1.6 (1ZR-FE) и 1.8 (2ZR-FE) базовый выбор — 5W-30 (API SN/SP, ILSAC GF-5/GF-6). Объем с фильтром 4.2 л. Для 1.4 (4ZZ-FE) — 5W-30, объем 3.8 л.</p><p><b>2. Интервал:</b> Заводской 10 000 км, но в городе меняйте каждые 7000-8000 км.</p><p><b>3. Цепь:</b> Первые 3 секунды после холодного пуска слушайте мотор. Металлический шелест — повод замерить растяжение.</p><p><b>4. Помпа:</b> Смотрите уровень антифриза раз в месяц. Белый/розовый налет на корпусе насоса — предвестник течи. Меняйте вместе с ремнем.</p>",
+   tags:["PDF: масла по моторам","Таблица объёмов"],gold:"PDF внутри"},
+   
+  {n:4,title:"Подвеска и рулевое",sub:"Находим стук за 20 минут",
+   desc:"Пошаговые проверки на яме: сайлентблоки, шаровые, наконечники, рейка. Правильная затяжка под нагрузкой.",
+   lesson:"<p><b>Главное правило:</b> Все сайлентблоки (резиновые втулки) затягиваются только когда машина стоит на колесах! Если затянуть на вывешенной машине, резина порвется за 1000 км.</p><p><b>Как проверить:</b> Загоните машину на яму. Возьмите монтировку. Поддевайте рычаги, тяги, шаровые. Люфт и стуки ищите именно здесь.</p><p><b>Проверка рулевой рейки:</b> Попросите помощника покрутить руль влево-вправо на заглушенном двигателе, а сами смотрите на пыльники рейки и карданчик вала.</p>",
+   tags:["Пошаговые проверки","Чек-лист на яме"],gold:"Пошагово"},
+   
+  {n:5,title:"Когда DIY, а когда в сервис",sub:"Экономим без потери качества",
+   desc:"Скрипты вопросов мастеру, как читать смету, когда ремонт своими руками реально дешевле, а когда — нет.",
+   lesson:"<p><b>Что можно делать самому:</b> Замена масла, свечей, фильтров, колодок, чистка дросселя. Это экономит до 50% от цены сервиса.</p><p><b>Что лучше доверить:</b> Замена цепи ГРМ (нужен спец инструмент и метки), сложный ремонт АКПП, замена сцепления.</p><p><b>Как общаться в сервисе:</b> Никогда не соглашайтесь на ремонт по телефону. Просите показать изношенную деталь. Если мастер говорит «надо менять всю подвеску» — требуйте дефектовку с указанием конкретных узлов.</p>",
+   tags:["Скрипт вопросов","Чек-лист «не переплати»"],gold:"Скрипты"}
+];
+
+function renderModules(){
+  var box=$("#courseModules");if(!box)return;
+  var open=isCourse();
+  box.innerHTML=MODULES.map(function(m,i){
+    var lockedClass=open?"":"locked";
+    var cta=open?'<button class="btn g" data-mod="'+m.n+'">Показать/Скрыть текст урока</button>':
+      '<button class="btn y" data-buy="1">Открыть весь курс — 2 900 ₽</button>';
+    return '<div class="cmod '+lockedClass+'" style="transition-delay:'+(i*70)+'ms">'+
+      '<div class="cmod-head"><div class="cmod-num">'+m.n+'</div>'+
+      '<div class="cmod-h-txt"><h3>'+m.title+'</h3><span>'+m.sub+'</span></div></div>'+
+      '<div class="cmod-body"><p>'+m.desc+'</p><div class="cmod-tags">'+
+      m.tags.map(function(t){return '<span class="cmod-tag">'+t+'</span>'}).join("")+
+      '<span class="cmod-tag gold">'+m.gold+'</span></div><hr style="border:0;border-top:1px solid var(--line2);margin:12px 0">'+m.lesson+'</div>'+
+      cta+'</div>';
+  }).join("");
+  
+  setTimeout(function(){$$(".cmod").forEach(function(el){el.classList.add("in")})},50);
+  $$("[data-buy]").forEach(function(b){b.onclick=buy});
+  
+  // Аккордеон для открытия текста урока
+  $$("[data-mod]").forEach(function(b){b.onclick=function(){
+    var cmod = b.closest(".cmod");
+    if(cmod.classList.contains("open")){
+      cmod.classList.remove("open");
+      b.textContent = "Показать/Скрыть текст урока";
+    } else {
+      cmod.classList.add("open");
+      b.textContent = "Скрыть урок";
+      // Отмечаем прогресс
+      var done=LS.get("course_done",[]);
+      var mNum = parseInt(b.getAttribute("data-mod"));
+      if(!done.includes(mNum)){
+        done.push(mNum);
+        LS.set("course_done", done);
+        updateProgress();
+      }
+    }
+  }});
+}
+
+function updateProgress(){
+  var prog=$("#courseProgress"),desc=$("#progressDesc"),ring=$("#ringFg"),pct=$("#ringPct");
+  if(!prog||!isCourse())return;
+  var done=LS.get("course_done",[]);
+  var p=Math.round(done.length/MODULES.length*100);
+  if(ring){ring.style.strokeDashoffset=276-(276*p/100)}
+  if(pct)pct.textContent=p+"%";
+  if(desc)desc.textContent=done.length+" из "+MODULES.length+" модулей пройдено";
+}
+
+function refresh(){
+  var prog=$("#courseProgress"),lock=$("#courseLocked"),cta=$("#courseCtaBottom");
+  if(isCourse()){
+    if(prog)prog.hidden=false;
+    if(lock)lock.hidden=true;
+    if(cta)cta.hidden=true;
+  }else{
+    if(prog)prog.hidden=true;
+    if(lock)lock.hidden=false;
+    if(cta)cta.hidden=false;
+  }
+  renderModules();
+  updateProgress();
+}
+
+/* ==== Prodamus: ссылка на оплату КУРСА ==== */
+var COURSE_PAY_URL="https://link.payform.ru/?paymentLinkId=350e89df-b340-450e-9769-d7db51b70e5a";
+function buy(){ location.href=COURSE_PAY_URL }
+
+function openModal(id){var m=$("#"+id);if(m)m.className="modal on";D.body.style.overflow="hidden"}
+function closeModal(id){var m=$("#"+id);if(m)m.className="modal";D.body.style.overflow=""}
+$$("[data-close]").forEach(function(b){b.onclick=function(){closeModal(b.getAttribute("data-close"))}});
+$$(".modal").forEach(function(m){m.onclick=function(e){if(e.target===m)closeModal(m.id)}});
+
+var hc=$("#haveCourseCode");if(hc)hc.onclick=function(){openModal("mCourseCode")};
+var b1=$("#buyCourse");if(b1)b1.onclick=buy;
+var b2=$("#buyCourse2");if(b2)b2.onclick=buy;
+
+var go=$("#courseCodeGo");
+if(go)go.onclick=function(){
+  var raw=$("#courseCodeInput").value,m=$("#courseCodeMsg");
+  if(!raw){m.className="err";m.style.display="block";m.textContent="Введи код.";return}
+  var hash=readCourseCode(raw);
+  if(!hash){m.className="err";m.style.display="block";
+    m.textContent="Код не распознан. Формат: CRS150-XXXX-XXXX-XXXX.";return}
+  m.style.display="none";
+  LS.set("course",{hash:hash,code:raw,ts:Date.now()});
+  closeModal("mCourseCode");
+  refresh();
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+var ci=$("#courseCodeInput");
+if(ci)ci.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go.click()}});
+
+refresh();
+})();
+</script>
+</body>
+  </html>
